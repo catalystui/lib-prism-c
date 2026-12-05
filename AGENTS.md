@@ -122,5 +122,5 @@ No additional context.
 Record durable library-specific decisions and implementation knowledge that future work needs to retain, rather than general programming rules or agent task history.
 
 - Prism implements the Interface layer, where visual composition becomes a meaningful interface. No public modules, interfaces, or extra dependencies have been approved.
-- Use Core's namespaced CMake targets and select the specific required modules when approved Prism module targets are introduced. The default source dependency is Core `v1.0.0-beta.5`.
+- Use Core's namespaced CMake targets and select the specific required modules when approved Prism module targets are introduced. The default source dependency is Core `v1.0.0-beta.6`.
 - Package layout: runtime executables, tests, DLLs, versioned shared libraries and ABI aliases belong directly in debug/ or release/; development archives/import libraries/unversioned linker aliases belong in flat lib/. Unix runtime dependencies resolve relative to binaries; linker aliases point to runtime ABI aliases. Preserve existing library names and version conventions.
