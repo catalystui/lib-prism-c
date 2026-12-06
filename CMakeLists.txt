@@ -35,4 +35,17 @@ if(NOT TARGET Catalyst::catalyst)
     message(FATAL_ERROR "Prism requires the Core target Catalyst::catalyst.")
 endif()
 
-# Module targets and their specific Core dependencies will be defined here.
+add_library(practlib_static STATIC)
+add_library(practlib_shared SHARED)
+configure_target(
+    NAME pract
+    TARGETS practlib_static practlib_shared
+    SOURCES src/practlib.cpp
+)
+foreach(TARGET_NAME practlib_static practlib_shared)
+    target_include_directories(${TARGET_NAME} PUBLIC "${PROJECT_SOURCE_DIR}/include")
+    target_link_libraries(${TARGET_NAME} PUBLIC Catalyst::catalyst)
+endforeach()
+target_compile_definitions(practlib_shared PRIVATE PRACTLIB_EXPORTS INTERFACE PRACTLIB_USE_DLL)
+add_library(Catalyst::pract_static ALIAS practlib_static)
+add_library(Catalyst::pract_shared ALIAS practlib_shared)
