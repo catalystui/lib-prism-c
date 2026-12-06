@@ -22,7 +22,7 @@ Prism builds on [CatalystUI Core](https://github.com/catalystui/lib-core-c) and 
 ## Development Status
 
 > [!NOTE]
-> Prism is in early development (1.0.0-alpha.1). The CMake scaffold and Core dependency are in place. There are no Prism APIs, library binaries, or prebuilt packages yet.
+> Prism is in early development (1.0.0-alpha.1). The activation control module handles routed focus and activation without choosing a visual presentation. Static and shared libraries are available from source; no prebuilt packages are provided.
 
 See the [documentation](docs/lang/en-US/index.md), [design assumptions](docs/lang/en-US/assumptions/index.md), and [API reference](docs/lang/en-US/api-reference/index.md).
 
